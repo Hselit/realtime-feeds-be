@@ -1,5 +1,6 @@
 import type { Request, Response, NextFunction } from "express";
 import { addUserPost, getUserPosts } from "../service/postService.js";
+import { io } from "../main.js";
 
 export const addPost = async (req: Request, res: Response, next: NextFunction) => {
   const data = req.body;
@@ -26,9 +27,9 @@ export const addPost = async (req: Request, res: Response, next: NextFunction) =
   const result = await addUserPost(data);
   if (!result) {
     return res.status(400).json({ message: "Something Went Wrong" })
-  } else {
-    res.status(200).json({ message: "Post Added Successfully", data: result })
-  }
+  } 
+  io.emit("new-post",result)
+  return res.status(200).json({ message: "Post Added Successfully", data: result })
 }
 
 export const getPosts = async (req: Request, res: Response, next: NextFunction) => {

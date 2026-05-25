@@ -1,10 +1,11 @@
 import { Router } from "express";
 import { addPost, getPosts } from "../controller/postController.js";
+import { asyncHandler } from "../utils/asyncHandler.js";
 
 const postRoutes = Router();
 
-postRoutes.post('/',addPost);
+postRoutes.post('/',asyncHandler(addPost));
 
-postRoutes.get('/',getPosts);
+postRoutes.get('/',asyncHandler(getPosts));
 
 export default postRoutes;
